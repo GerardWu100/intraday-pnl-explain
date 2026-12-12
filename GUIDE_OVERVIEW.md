@@ -97,13 +97,15 @@ This contract is sufficient for offline pipeline and notebook execution.
 - Artifacts: `metrics.json`, `predictions.parquet`, `coefficients.csv`, `figures/*.png`.
 - Teaching surface: `notebooks/intraday_variance_walkthrough.ipynb`.
 
-## Scope and Limits
+## What the offline demo measures
 
-- One target only: next-day realized variance.
-- Two naive baselines plus one ridge benchmark.
+- The demo forecasts the log of next-day realized variance. It compares two
+  naive baselines with ridge regression. For a different target, define its
+  forecast time and compare models on the same eligible observations.
 - The demo has one held-out date and six forecasts, so model rankings have no
   useful statistical power.
 - Raw-data provenance is absent from the tracked manifest. Treat the payload as
   a workflow fixture, not verified historical market data.
-- No HTML report surface, dashboard, or web app.
+- An optional report or dashboard can read the saved results. The default
+  demo writes the files listed above and runs without a web server.
 - Optional ClickHouse step is separated from default runtime.

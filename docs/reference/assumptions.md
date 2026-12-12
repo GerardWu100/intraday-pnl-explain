@@ -23,4 +23,6 @@
   prices are synthetic. Results are workflow evidence only.
 - Offline runs read tracked `data/raw` parquet files only.
 - Optional ClickHouse extraction is one-time cache population and is excluded from default runtime path.
-- Output scope is non-HTML artifacts only: JSON, parquet, CSV, and PNG.
+- The default offline demo writes JSON, parquet, CSV and PNG files.
+  `tests/test_offline_demo.py` checks that this run creates no HTML files.
+  Optional reporting can use these outputs without changing the default run.
